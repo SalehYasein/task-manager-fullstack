@@ -1,0 +1,9 @@
+# Node
+node_modules/
+*.log
+*.sqlite3
+
+# Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

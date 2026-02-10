@@ -1,0 +1,30 @@
+.tasks-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.tasks-card {
+  width: 500px;
+  padding: 20px;
+}
+
+.task-input {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.full-width {
+  flex: 1;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+h2 {
+  color: white;
+}

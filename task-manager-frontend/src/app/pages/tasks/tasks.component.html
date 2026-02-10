@@ -1,0 +1,49 @@
+<div *ngIf="loading" class="center">
+  <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+</div>
+
+<div class="tasks-container">
+  <mat-card class="tasks-card">
+    <h2>My Tasks</h2>
+
+    <div class="task-input">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>New Task</mat-label>
+        <input matInput [(ngModel)]="newTask" />
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" (click)="addTask()">
+        Add
+      </button>
+    </div>
+
+    <mat-list>
+      <mat-list-item *ngFor="let task of tasks">
+
+        <!-- Normal View -->
+        <div *ngIf="editingTaskId !== task.id">
+          {{ task.title }}
+
+          <button mat-button color="primary" (click)="startEdit(task)">
+            Edit
+          </button>
+
+          <button mat-button color="warn" (click)="deleteTask(task.id)">
+            Delete
+          </button>
+        </div>
+
+        <!-- Edit Mode -->
+        <div *ngIf="editingTaskId === task.id">
+          <input matInput [(ngModel)]="editingTitle" />
+
+          <button mat-button color="accent" (click)="saveEdit()">
+            Save
+          </button>
+        </div>
+
+      </mat-list-item>
+    </mat-list>
+
+  </mat-card>
+</div>
